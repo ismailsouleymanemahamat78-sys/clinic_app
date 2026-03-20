@@ -6,4 +6,9 @@ clinic = ClinicQueue()@app.route('/')
 def home():
     patients = clinic.get_queue()
     total = clinic.total_served()
-    return render_template('index.html', patients=patients, total=total)
+    return render_template('index.html', patients=patients, total=total)@app.route('/register', methods=['GET', 'POST'])
+def register():
+    if request.method == 'POST':
+        name = request.form['name']
+        age = request.form['age']
+        complaint = request.form['complaint']
