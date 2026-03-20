@@ -2,4 +2,23 @@
 <html>
 <head>
     <title>Clinic Queue</title>
-</head>
+</head> 
+<body>
+    <h1>Clinic Queue Manager</h1>
+
+    <a href="/register">Register Patient</a> |
+    <a href="/serve">Serve Next Patient</a>
+
+    <h2>Waiting List (FIFO)</h2>
+    <ul>
+        {% for p in patients %}
+            <li>
+                {{ p.name }} - {{ p.complaint }} 
+                ({{ p.time_registered }})
+            </li>
+        {% endfor %}
+    </ul>
+
+    <h3>Total Patients Served Today: {{ total }}</h3>
+</body>
+</html>
