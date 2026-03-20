@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, redirect
 from models import Patient, ClinicQueue
+
 app = Flask(__name__)
 
 clinic = ClinicQueue()@app.route('/')
@@ -11,7 +12,8 @@ def register():
     if request.method == 'POST':
         name = request.form['name']
         age = request.form['age']
-        complaint = request.form['complaint'] patient = Patient(name, age, complaint)
+        complaint = request.form['complaint']
+        patient = Patient(name, age, complaint)
         clinic.add_patient(patient)
 
         return redirect('/')
