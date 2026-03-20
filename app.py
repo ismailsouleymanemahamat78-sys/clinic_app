@@ -16,4 +16,11 @@ def register():
 
         return redirect('/')
 
-    return render_template('register.html')
+    return render_template('register.html')@app.route('/serve')
+def serve():
+    clinic.serve_patient()
+    return redirect('/')
+
+
+if __name__ == '__main__':
+    app.run(debug=True)
