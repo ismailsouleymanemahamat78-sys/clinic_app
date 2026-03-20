@@ -11,4 +11,9 @@ def register():
     if request.method == 'POST':
         name = request.form['name']
         age = request.form['age']
-        complaint = request.form['complaint']
+        complaint = request.form['complaint'] patient = Patient(name, age, complaint)
+        clinic.add_patient(patient)
+
+        return redirect('/')
+
+    return render_template('register.html')
